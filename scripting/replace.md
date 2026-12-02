@@ -2,7 +2,9 @@
 
 [简体中文](replace.zh-Hans.md)
 
-If you want a method to do something completely different, put `[Replace("Method")]` on the handler that will take over. Use the full signature for an overloaded method and keep the original return type and parameter list, even if you don’t use every parameter. Return your result as you would in any method. The replacement is where the call chain ends, so `Original(...)` is unavailable here.
+> **Use `Replace` sparingly.** It takes over the entire method. The original body and any patches inside it stop running, so your mod takes responsibility for every check and side effect that still needs to happen. A game update can add behavior your replacement will never pick up. If you only need to adjust a result or a call, start with a narrower patch. [See an example of keeping the original method.](../modding/good-mod-practices.md#keep-patches-as-narrow-as-you-can)
+
+When the whole method really does need to change, put `[Replace("Method")]` on the handler that will take over. Use the full signature for an overloaded method and keep the original return type and parameter list, even if you don’t use every parameter. Return your result as you would in any method. The replacement is where the call chain ends, so `Original(...)` is unavailable here.
 
 ### Original class
 
