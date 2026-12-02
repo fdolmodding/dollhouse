@@ -43,4 +43,5 @@ If a mod won’t load, open its details in the **Mods** tab for package or depen
 - [Manifest and localization](mod-json.md)
 - [Content and Script folders](content-and-script.md)
 - [Good habits for Dollhouse mods](good-mod-practices.md)
+- [Migrating a legacy mod to Dollhouse](migration-from-legacy.md)
 - [Script patching introduction](../scripting/README.md)

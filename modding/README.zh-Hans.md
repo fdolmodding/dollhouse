@@ -43,4 +43,5 @@
 - [清单和本地化](mod-json.zh-Hans.md)
 - [Content 和 Script 目录](content-and-script.zh-Hans.md)
 - [编写 Dollhouse 模组的好习惯](good-mod-practices.zh-Hans.md)
+- [将旧版模组迁移到 Dollhouse](migration-from-legacy.zh-Hans.md)
 - [脚本补丁入门](../scripting/README.zh-Hans.md)
