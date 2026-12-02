@@ -2,18 +2,23 @@
 
 [简体中文](README.zh-Hans.md)
 
-To make a Dollhouse mod, start with a folder of your own. Give it a `mod.json` so the launcher knows what it’s loading, and include a translation file for your default language. From there you can add Unreal assets, AngelScript code, or both.
+## Create a mod in the launcher
 
-1. In the game folder where you run `Dollhouse.exe`, open `.dollhouse/mods/`.
-2. Put your mod folder directly inside it. The example below uses `RoomEffects/`.
-3. Add `mod.json` and the translation file it names in `defaultLocale`. If you’re starting from scratch, copy the [minimal example](mod-json.md).
-4. Put your PAKs in [`Content/` and your scripts in `Script/`](content-and-script.md). You only need the folders you’ll use.
-5. Open the **Mods** tab, make sure your mod is enabled, then start the game. If you change the files later, start the game again to pick up the changes.
+1. Open the **Mods** tab and choose **New mod**.
+2. Enter a name and author. The launcher suggests an ID from those two names until you edit it yourself. For this example, use **Room Effects** as the name and `example.room-effects` as the ID.
+3. Pick your mod’s default language. The dialog starts with English and also offers Simplified Chinese and Traditional Chinese. Add a description if you’d like one to appear in the mod’s details.
+4. Click **Create**. The launcher adds the mod to the list and opens its folder under `.dollhouse/mods/`.
+
+You’ll find a `mod.json`, a translation file for the language you picked, and a starter script in `Script/`. The manifest starts your mod at version `1.0.0` and sets `minimumModLoaderVersion` to the loader version you’re using. The translation file contains your description or an empty object.
+
+To try the starter script, enable the mod and launch the game, then look for `Hello, world!` in `runtime.log`.
+
+From there, edit the starter script or add your own. If you’re shipping Unreal assets, create a [`Content/` folder](content-and-script.md) for your PAKs. Here’s what the example looks like after adding one.
 
 ```text
 .dollhouse/
 └── mods/
-    └── RoomEffects/
+    └── Room Effects/
         ├── mod.json
         ├── Locales/
         │   └── en.json
@@ -23,7 +28,9 @@ To make a Dollhouse mod, start with a folder of your own. Give it a `mod.json` s
             └── RoomEffects.as
 ```
 
-When you share the mod, package the `RoomEffects/` folder so players can drop it into `.dollhouse/mods/`. You can rename the folder or change the display name in later releases. Keep the manifest `id` the same so the launcher recognizes the mod and keeps its settings and position in the list.
+You can also make the folder yourself under `.dollhouse/mods/`. Start with the [minimal manifest](mod-json.md#a-minimal-example) and the translation file it names.
+
+When you share the mod, package the whole `Room Effects/` folder so players can drop it into `.dollhouse/mods/`. Keep the manifest `id` the same across releases so the launcher recognizes the mod and keeps its settings and position in the list, even if you rename the folder or change the display name.
 
 ## Load order and warnings
 

@@ -24,7 +24,7 @@ For a quick check of the version you’re running, call `LogModLoaderVersion()` 
 | [`DHUtil`](dhutil.md) | Write log messages and display toasts. | `1.1.0`, with configurable toast duration in `1.2.0` |
 | [`DHBinary`](dhbinary.md) | Read Dollhouse and mod loader versions. | `1.1.0` |
 
-Use the table to work out the minimum version your mod needs, then set `modLoaderVersion` in [`mod.json`](../../modding/mod-json.md). For example, if your script calls `DHInput::WasPressed` and `DHInput::GetKeyDisplayName`, set it to `1.2.0`.
+Use the table to work out the minimum version your mod needs, then set `minimumModLoaderVersion` in [`mod.json`](../../modding/mod-json.md). For example, if your script calls `DHConfig::Subscribe`, set it to `"1.3.0"`.
 
 You don’t need to pass your mod ID when you read your own settings, look up text, or write a log message. Dollhouse uses the mod that made the call. When naming things in your script, leave these six namespaces, `DHConfigValues`, and `DollhouseNative` to the loader.
 

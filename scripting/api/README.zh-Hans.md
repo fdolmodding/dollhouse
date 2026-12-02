@@ -24,7 +24,7 @@ void LogModLoaderVersion()
 | [`DHUtil`](dhutil.zh-Hans.md) | 写入日志并显示短时提示。 | `1.1.0`，自定义提示时长需要 `1.2.0` |
 | [`DHBinary`](dhbinary.zh-Hans.md) | 读取 Dollhouse 和模组加载器的版本。 | `1.1.0` |
 
-用上表找出模组所需的最低版本，再把它填到 [`mod.json`](../../modding/mod-json.zh-Hans.md) 的 `modLoaderVersion` 中。例如，同时用了 `DHInput::WasPressed` 和 `DHInput::GetKeyDisplayName`，就填 `1.2.0`。
+用上表找出模组所需的最低版本，再把它填到 [`mod.json`](../../modding/mod-json.zh-Hans.md) 的 `minimumModLoaderVersion` 中。例如，脚本用到了 `DHConfig::Subscribe`，就填 `"1.3.0"`。
 
 读取自己的设置、查找译文或写日志时，不用传模组 ID，Dollhouse 会认出是谁发起了调用。给脚本里的类型或命名空间取名时，请避开这六个命名空间以及 `DHConfigValues` 和 `DollhouseNative`。
 

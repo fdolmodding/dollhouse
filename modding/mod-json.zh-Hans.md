@@ -12,7 +12,8 @@ Dollhouse 会从 `mod.json` 里读取模组的名字、依赖，以及要在启�
   "id": "example.room-effects",
   "name": "Room Effects",
   "version": "1.0.0",
-  "defaultLocale": "en"
+  "defaultLocale": "en",
+  "minimumModLoaderVersion": "1.0.0"
 }
 ```
 
@@ -28,11 +29,13 @@ Dollhouse 会从 `mod.json` 里读取模组的名字、依赖，以及要在启�
 | `version` | 是 | 模组的语义化版本字符串，例如 `"1.1.0"`。 |
 | `defaultLocale` | 是 | 必需的 `Locales/<tag>.json` 翻译文件的语言标签，例如 `"en"`、`"pt-BR"` 或 `"zh-Hans"`。 |
 | `author` | 否 | 一行非空署名，最多 200 个 UTF-8 字节。 |
-| `modLoaderVersion` | 否 | 所需的最低模组加载器语义化版本，采用加载器自己的版本号。 |
+| `minimumModLoaderVersion` | 是 | 能提供模组所用功能的最低加载器版本，使用语义化版本字符串。 |
 | `dependencies` | 否 | 将必需模组的 ID 映射到版本约束的对象。默认为空对象。 |
 | `config` | 否 | 按显示顺序排列的启动器配置字段数组。默认为空数组。 |
 
 给模组选一个以后能一直用的 `id`。改目录名或显示名称时，可以继续用原来的 ID。如果有两个已安装的模组用了同一个 ID，Dollhouse 会拒绝加载这两个模组。
+
+`minimumModLoaderVersion` 填的是加载器自己的版本号，与 Dollhouse 的构建时间戳分开。例如，订阅配置变更的模组需要 `"1.3.0"` 或更新版本。如果已安装的加载器太旧，启动器会显示当前版本和所需版本，并在挂载 PAK 或编译脚本前阻止模组加载。更新旧清单时，请把 `modLoaderVersion` 改名为 `minimumModLoaderVersion`。如果以前省略了这一项，现在需要补上。
 
 ## 依赖
 
@@ -67,7 +70,7 @@ Dollhouse 会从 `mod.json` 里读取模组的名字、依赖，以及要在启�
   "version": "1.1.0",
   "author": "Example",
   "defaultLocale": "en",
-  "modLoaderVersion": "1.0.0",
+  "minimumModLoaderVersion": "1.0.0",
   "dependencies": {
     "example.shared": ">=1.0.1 <2.0.0"
   },

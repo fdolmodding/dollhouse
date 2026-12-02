@@ -12,7 +12,8 @@ Dollhouse reads `mod.json` to find out what your mod is called, what it needs, a
   "id": "example.room-effects",
   "name": "Room Effects",
   "version": "1.0.0",
-  "defaultLocale": "en"
+  "defaultLocale": "en",
+  "minimumModLoaderVersion": "1.0.0"
 }
 ```
 
@@ -28,11 +29,13 @@ This manifest uses `en` as its default language, so include `Locales/en.json` al
 | `version` | Yes | The mod release as a SemVer string, such as `"1.1.0"`. |
 | `defaultLocale` | Yes | Tag for the required `Locales/<tag>.json` catalog, such as `"en"`, `"pt-BR"`, or `"zh-Hans"`. |
 | `author` | No | One nonempty credit line, up to 200 UTF-8 bytes. |
-| `modLoaderVersion` | No | Minimum compatible mod loader version as a SemVer string. This uses the loader's own version. |
+| `minimumModLoaderVersion` | Yes | The oldest mod loader version that provides the features your mod uses, as a SemVer string. |
 | `dependencies` | No | Object mapping required mod IDs to version constraints. Defaults to an empty object. |
 | `config` | No | Array of launcher configuration fields in display order. Defaults to an empty array. |
 
 Pick an `id` you can keep across releases, even if you rename the folder or change the display name. If two installed packages share an ID, Dollhouse rejects both.
+
+For `minimumModLoaderVersion`, use the loader’s version number, which is separate from the Dollhouse build stamp. For example, a mod that uses live config subscriptions needs `"1.3.0"` or newer. If the installed loader is too old, the launcher shows both versions and blocks the mod before it mounts PAKs or compiles scripts. If you’re updating an older manifest, rename `modLoaderVersion` to `minimumModLoaderVersion`, or add the new field if you previously left it out.
 
 ## Dependencies
 
@@ -67,7 +70,7 @@ The launcher saves players’ choices in `.dollhouse/launcher.json`. From mod lo
   "version": "1.1.0",
   "author": "Example",
   "defaultLocale": "en",
-  "modLoaderVersion": "1.0.0",
+  "minimumModLoaderVersion": "1.0.0",
   "dependencies": {
     "example.shared": ">=1.0.1 <2.0.0"
   },
