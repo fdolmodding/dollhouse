@@ -6,7 +6,7 @@ Use this guide for mods built for the legacy ModLoader that uses `mod.ini`, `Tex
 
 ## Convert the package
 
-A Dollhouse mod has a [`mod.json`](mod-json.md) at its root and a default translation file in `Locales/`. Put AngelScript in `Script/` and Unreal PAKs in `Content/`. If the download has extra folders such as `FallenDoll/Paralogue/Mods/`, find the actual mod folder inside them. When installed, that folder goes directly under `.dollhouse/mods/`.
+A Dollhouse mod has a [`mod.json`](mod-json.md) at its root and a default translation file in `Locales/`. Put AngelScript in `Script/` and Unreal PAKs in `Content/`. If the download wraps the mod in extra folders, find the folder that contains `mod.ini` and start there. When installed, the converted folder goes directly under `.dollhouse/mods/`.
 
 | Legacy item | What to do in the Dollhouse copy |
 | --- | --- |

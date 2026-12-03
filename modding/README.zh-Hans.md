@@ -30,7 +30,7 @@
 
 你也可以在 `.dollhouse/mods/` 下手动建目录，从[最小清单示例](mod-json.zh-Hans.md#最小示例)和它指定的翻译文件开始。
 
-分享模组时，打包整个 `Room Effects/` 目录，让玩家可以直接解压到 `.dollhouse/mods/`。更新时请保留清单里的 `id`，这样即使改了目录名或显示名称，启动器也能认出原来的模组，保留它的设置和列表位置。
+分享模组时，可以提供整个 `Room Effects/` 目录，也可以[打包成一个 `.fdmod` 文件](packaging.zh-Hans.md)。更新时请保留清单里的 `id`，这样即使改了名称，启动器也能认出原来的模组，保留它的设置和列表位置。
 
 ## 加载顺序和警告
 
@@ -42,6 +42,7 @@
 
 - [清单和本地化](mod-json.zh-Hans.md)
 - [Content 和 Script 目录](content-and-script.zh-Hans.md)
+- [打包模组](packaging.zh-Hans.md)
 - [编写 Dollhouse 模组的好习惯](good-mod-practices.zh-Hans.md)
 - [将旧版模组迁移到 Dollhouse](migration-from-legacy.zh-Hans.md)
 - [脚本补丁入门](../scripting/README.zh-Hans.md)

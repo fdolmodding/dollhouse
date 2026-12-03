@@ -6,7 +6,7 @@
 
 ## 转换模组目录
 
-Dollhouse 模组的根目录需要一份 [`mod.json`](mod-json.zh-Hans.md)，`Locales/` 里需要有所选默认语言的翻译文件。AngelScript 放进 `Script/`，Unreal PAK 放进 `Content/`。如果下载包外面还套着 `FallenDoll/Paralogue/Mods/` 之类的目录，先找到里面真正的模组目录。安装时，把这个目录直接放在 `.dollhouse/mods/` 下。
+Dollhouse 模组的根目录需要一份 [`mod.json`](mod-json.zh-Hans.md)，`Locales/` 里需要有所选默认语言的翻译文件。AngelScript 放进 `Script/`，Unreal PAK 放进 `Content/`。如果下载包外面还套着几层目录，就从包含 `mod.ini` 的目录开始转换。安装时，把转换后的目录直接放在 `.dollhouse/mods/` 下。
 
 | 旧版项目 | 在 Dollhouse 版本中怎么处理 |
 | --- | --- |

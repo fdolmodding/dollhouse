@@ -30,7 +30,7 @@ From there, edit the starter script or add your own. If you’re shipping Unreal
 
 You can also make the folder yourself under `.dollhouse/mods/`. Start with the [minimal manifest](mod-json.md#a-minimal-example) and the translation file it names.
 
-When you share the mod, package the whole `Room Effects/` folder so players can drop it into `.dollhouse/mods/`. Keep the manifest `id` the same across releases so the launcher recognizes the mod and keeps its settings and position in the list, even if you rename the folder or change the display name.
+When you’re ready to share, you can give players the `Room Effects/` folder or [package it as one `.fdmod` file](packaging.md). Keep the manifest `id` the same across releases so the launcher recognizes the mod and keeps its settings and position in the list, even if you change its name.
 
 ## Load order and warnings
 
@@ -42,6 +42,7 @@ If a mod won’t load, open its details in the **Mods** tab for package or depen
 
 - [Manifest and localization](mod-json.md)
 - [Content and Script folders](content-and-script.md)
+- [Packaging a mod](packaging.md)
 - [Good habits for Dollhouse mods](good-mod-practices.md)
 - [Migrating a legacy mod to Dollhouse](migration-from-legacy.md)
 - [Script patching introduction](../scripting/README.md)
