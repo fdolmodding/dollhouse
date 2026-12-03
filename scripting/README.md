@@ -6,6 +6,8 @@ Put your AngelScript files in your mod’s `Script/` folder and save them as UTF
 
 When you need to read a setting, check a key press, or log a message from your script, see the [Dollhouse script API](api/README.md).
 
+If you need to find a game class or confirm a method signature, start with [reading the game’s AngelScript](../assets/scripts.md).
+
 ## Write your first patch
 
 To start patching a class, declare a class with a name of your choice and put `[Patch("GameClass")]` above it, using the name of the game class you want to change. Leave out the base class and any Unreal class annotations.

@@ -6,6 +6,8 @@
 
 想在脚本里读取设置、检测按键，或写条日志？这些功能都能在 [Dollhouse 脚本 API](api/README.zh-Hans.md) 中找到。
 
+如果需要查找游戏类或确认方法签名，可以先看[如何读取游戏的 AngelScript](../assets/scripts.zh-Hans.md)。
+
 ## 写第一个补丁
 
 要修改一个游戏类，先声明一个类，名字自己取，再在它上方写 `[Patch("GameClass")]`，用你想修改的游戏类名替换 `GameClass`。这里可以省略基类声明和 Unreal 类注解。

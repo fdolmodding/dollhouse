@@ -22,6 +22,7 @@ Dollhouse 会将设置和本地档案保存在 `.dollhouse/` 下。换用新版 
 
 - [模组入门](modding/README.zh-Hans.md)介绍如何创建和打包模组。
 - [打包指南](modding/packaging.zh-Hans.md)介绍如何分享、安装和解包单个 `.fdmod` 文件。
+- [游戏资源和脚本](assets/README.zh-Hans.md)介绍如何浏览 PAK 并找到已编译的脚本缓存。
 - [清单参考](modding/mod-json.zh-Hans.md)介绍 `mod.json`、设置、依赖和翻译。
 - [脚本补丁入门](scripting/README.zh-Hans.md)演示如何用 AngelScript 修改游戏行为。
 - [脚本 API 参考](scripting/api/README.zh-Hans.md)介绍输入查询、设置读取、本地化等功能。

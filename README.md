@@ -22,6 +22,7 @@ Open **Mods → New mod** to get a starter package with a manifest, a translatio
 
 - [Modding guide](modding/README.md) walks through creating and packaging a mod.
 - [Packaging guide](modding/packaging.md) shows how to share, install, and unpack a single `.fdmod` file.
+- [Game assets and scripts](assets/README.md) shows how to browse PAKs and find the compiled script caches.
 - [Manifest reference](modding/mod-json.md) covers `mod.json`, settings, dependencies, and translations.
 - [Script patching guide](scripting/README.md) shows how to change game behavior with AngelScript.
 - [Script API reference](scripting/api/README.md) covers input, settings, localization, and more.
