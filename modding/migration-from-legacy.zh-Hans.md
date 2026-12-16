@@ -194,7 +194,7 @@ class ExampleEffectStrength
 | `GetText(key, fallback)` | [`DHLocale::GetText(key)`](../scripting/api/dhlocale.zh-Hans.md)。把旧代码的回退文字放到默认翻译文件。像 `DT_HotKey.LanKey` 这样的游戏字段需要翻译键，就用 `GetGameKey`。 |
 | `IsModLoaded` | [`DHModLoader::IsModLoaded`](../scripting/api/dhmodloader.zh-Hans.md) 接收对方的**清单 ID**。等模组加载完再查，这样脚本被拒绝的模组也会反映在结果里。 |
 | `CreatePanel`、`AddLabel`、`MakeLabel`、`UModLoaderPanel` | 短时提示用 [`DHUtil::ShowToast`](../scripting/api/dhutil.zh-Hans.md)，需要时可指定时长。长期显示、带交互控件的面板需要用游戏自己的控件 API，并处理清理。 |
-| `LoadJson`、`SaveJson` | 目前没有对应的公开 API 来读写模组自己的存档。玩家设置交给 `DHConfig`。如果模组还要保存游玩进度或运行中产生的状态，要另行检查持久化需求，并记录缺口。 |
+| `LoadJson`、`SaveJson` | 只需在当前会话内保留的共享值可以用 [`DHState`](../scripting/api/dhstate.zh-Hans.md)。需要保存的玩家选项用 `DHConfig`。游玩进度或重启后仍需保留的模组数据，要另行检查持久化需求，并记录缺口。 |
 | `UModLoaderEvents::OnWorldReady` | 加载器没有对应的事件。先弄清楚代码在等什么准备好，再找合适的游戏或子系统回调，并检查换地图时的执行时机。 |
 
 这个例子会在启动时读取并缓存快捷键，设置变化后再刷新。客户端每帧用缓存的按键调用 `CheckRoomEffectsShortcut`，因为刚按下的状态只在那一帧可见。

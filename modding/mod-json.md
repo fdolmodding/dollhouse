@@ -32,6 +32,7 @@ This manifest uses `en` as its default language, so include `Locales/en.json` al
 | `minimumModLoaderVersion` | Yes | The oldest mod loader version that provides the features your mod uses, as a SemVer string. |
 | `dependencies` | No | Object mapping required mod IDs to version constraints. Defaults to an empty object. |
 | `config` | No | Array of launcher configuration fields in display order. Defaults to an empty array. |
+| `state` | No | Object mapping state IDs to typed session values. Use mod loader `1.4.0` or newer. [State fields and access rules](../scripting/api/dhstate.md) |
 
 Pick an `id` you can keep across releases, even if you rename the folder or change the display name. If two installed packages share an ID, Dollhouse rejects both.
 

@@ -194,7 +194,7 @@ Review calls as well as legacy types carried in fields or function signatures. T
 | `GetText(key, fallback)` | [`DHLocale::GetText(key)`](../scripting/api/dhlocale.md). Put the old fallback text in the default catalog. Use `GetGameKey` for a game field that expects a translation key, such as `DT_HotKey.LanKey`. |
 | `IsModLoaded` | [`DHModLoader::IsModLoaded`](../scripting/api/dhmodloader.md) takes the other mod’s **manifest ID**. Query once mods have loaded so rejected scripts are accounted for. |
 | `CreatePanel`, `AddLabel`, `MakeLabel`, `UModLoaderPanel` | For a short message, use [`DHUtil::ShowToast`](../scripting/api/dhutil.md), with a custom duration if needed. A persistent panel with controls needs the game’s widget APIs and its own cleanup. |
-| `LoadJson`, `SaveJson` | There’s no public equivalent for mod-owned save data. Keep player options in `DHConfig`. If the mod also stores progress or state during play, review persistence separately and report any gap. |
+| `LoadJson`, `SaveJson` | Use [`DHState`](../scripting/api/dhstate.md) for shared values that only need to last for the current session. Keep saved player options in `DHConfig`. For progress or mod data that must survive a restart, review persistence separately and report any gap. |
 | `UModLoaderEvents::OnWorldReady` | There’s no equivalent loader event. Find out what needs to be ready, then use an appropriate game or subsystem callback and check its timing across map changes. |
 
 For the example package, read and cache the shortcut at startup, and update the cached key when settings change. Call `CheckRoomEffectsShortcut` from the client tick with that key. A short press is only reported for one frame.
