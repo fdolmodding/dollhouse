@@ -16,6 +16,7 @@ struct DHConfigValues
     bool GetBoolean(const FString& FieldId) const;
     FString GetString(const FString& FieldId) const;
     FString GetSelection(const FString& FieldId) const;
+    TArray<FString> GetSelections(const FString& FieldId) const;
     FKey GetHotkey(const FString& FieldId) const;
 }
 ```
@@ -31,11 +32,12 @@ Use the field’s exact `id` and pick the getter that matches its type. You’ll
 | `boolean` | `GetBoolean` | `false` |
 | `string` | `GetString` | Empty string |
 | `select` | `GetSelection` | Empty string |
+| `multiselect` | `GetSelections` | Empty array |
 | `hotkey` | `GetHotkey` | Invalid `FKey` |
 
-If you mistype a field name or pick the wrong getter, check the log for a diagnostic. A `select` field gives you the selected option ID, and an unbound hotkey gives you an invalid `FKey`.
+If you mistype a field name or pick the wrong getter, check the log for a diagnostic. `GetSelection` returns one option ID. `GetSelections` returns a fresh `TArray<FString>` of selected IDs in ID order, or an empty array when nothing is selected. Editing the array changes only your copy. An unbound hotkey gives you an invalid `FKey`.
 
-Get a `DHConfigValues` from `DHConfig::Get()` and keep it in a field or pass it to another function if that’s convenient. It remembers which mod it belongs to and reads the latest value every time you use a getter. If you save the `int` from `GetInt` separately, read the option again when you want to refresh that copy.
+Get a `DHConfigValues` from `DHConfig::Get()` and keep it in a field or pass it to another function if that’s convenient. It remembers which mod it belongs to and reads the latest value every time you use a getter. If you cache a getter’s result, refresh that copy in your config change callback.
 
 ## Reacting to live changes
 

@@ -46,7 +46,7 @@ The required mod also needs to be valid, enabled, and earlier in the launcher li
 
 ## Configuration
 
-To give players options in the launcher, add them to `config` in the order you want them to appear. Each entry has an `id`, `type`, and `default`. Give each field a unique ID, and give each option a unique ID within its `select` field. IDs start with an ASCII letter or digit and can also contain underscores and hyphens, up to 64 characters total. Keeping those IDs stable preserves saved choices and translation keys.
+To give players options in the launcher, add them to `config` in the order you want them to appear. Each entry has an `id`, `type`, and `default`. Give each field a unique ID, and give each option in a `select` or `multiselect` field a unique ID within that field. IDs start with an ASCII letter or digit and can also contain underscores and hyphens, up to 64 characters total. Keeping those IDs stable preserves saved choices and translation keys.
 
 | Type | Default value | Additional fields |
 | --- | --- | --- |
@@ -55,6 +55,7 @@ To give players options in the launcher, add them to `config` in the order you w
 | `string` | A JSON string, including `""` | |
 | `boolean` | `true` or `false` | |
 | `select` | One of the option IDs | Required nonempty `options` array of IDs in display order. |
+| `multiselect` | An array of distinct option IDs. `[]` selects nothing. | Required nonempty `options` array of IDs in display order. Requires mod loader `1.5.0` or newer. |
 | `hotkey` | A supported single key ID such as `"F8"` or `"Enter"`, or `null` for unbound | |
 
 Choose numeric defaults within the bounds you set. A hotkey takes a single key, so a chord like `"Ctrl+F8"` won’t work.
@@ -71,7 +72,7 @@ The launcher saves players’ choices in `.dollhouse/launcher.json`. From mod lo
   "version": "1.1.0",
   "author": "Example",
   "defaultLocale": "en",
-  "minimumModLoaderVersion": "1.0.0",
+  "minimumModLoaderVersion": "1.5.0",
   "dependencies": {
     "example.shared": ">=1.0.1 <2.0.0"
   },
@@ -81,6 +82,7 @@ The launcher saves players’ choices in `.dollhouse/launcher.json`. From mod lo
     { "id": "show_notifications", "type": "boolean", "default": true },
     { "id": "room_label", "type": "string", "default": "" },
     { "id": "quality", "type": "select", "default": "high", "options": ["low", "high"] },
+    { "id": "effects", "type": "multiselect", "default": ["rain"], "options": ["rain", "fog"] },
     { "id": "toggle_effects", "type": "hotkey", "default": null }
   ]
 }
@@ -90,7 +92,7 @@ The example needs a compatible `example.shared` package. Leave out `dependencies
 
 ## Locale catalogs
 
-Name each locale file after its language tag, such as `en`, `pt-BR` or `zh-Hans-CN`. Use text keys with nonblank strings, and give every config field and select option a label in your default file. Descriptions are optional. You can translate only some entries at first. If a key is missing, Dollhouse checks less specific tags and then the default file.
+Name each locale file after its language tag, such as `en`, `pt-BR` or `zh-Hans-CN`. Use text keys with nonblank strings, and give every config field and every option in a `select` or `multiselect` field a label in your default file. Descriptions are optional. You can translate only some entries at first. If a key is missing, Dollhouse checks less specific tags and then the default file.
 
 If your script displays its own text, give it a key like `ui.effects_enabled` in the default locale file. Read it with [`DHLocale`](../scripting/api/dhlocale.md) on mod loader `1.2.0` or newer.
 
@@ -99,7 +101,7 @@ If your script displays its own text, give it a key like `ui.effects_enabled` in
 | `mod.description` | No |
 | `config.<field>.label` | Yes |
 | `config.<field>.description` | No |
-| `config.<field>.options.<option>.label` | Yes, for each select option |
+| `config.<field>.options.<option>.label` | Yes, for each `select` or `multiselect` option |
 
 Here’s the English locale file for the example above.
 
@@ -113,6 +115,9 @@ Here’s the English locale file for the example above.
   "config.quality.label": "Quality",
   "config.quality.options.low.label": "Low",
   "config.quality.options.high.label": "High",
+  "config.effects.label": "Weather effects",
+  "config.effects.options.rain.label": "Rain",
+  "config.effects.options.fog.label": "Fog",
   "config.toggle_effects.label": "Toggle effects"
 }
 ```

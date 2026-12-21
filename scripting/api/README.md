@@ -18,7 +18,7 @@ For a quick check of the version you’re running, call `LogModLoaderVersion()` 
 | Module | Purpose | Minimum mod loader version |
 | --- | --- | --- |
 | [`DHModLoader`](dhmodloader.md) | Query active mods and counts. | `1.1.0` |
-| [`DHConfig`](dhconfig.md) | Read typed options and subscribe to live changes. | `1.1.0` for reads, `1.3.0` for live updates and subscriptions |
+| [`DHConfig`](dhconfig.md) | Read typed options and subscribe to live changes. | `1.1.0` for reads, `1.3.0` for live updates and subscriptions, `1.5.0` for multiple selections |
 | [`DHState`](dhstate.md) | Share typed values across mods during a session and listen for changes. | `1.4.0` |
 | [`DHInput`](dhinput.md) | Resolve keys and query held or newly pressed keys. | `1.1.0`, with key display names in `1.2.0` |
 | [`DHLocale`](dhlocale.md) | Resolve mod text and provide keys to the game's translation system. | `1.2.0` |

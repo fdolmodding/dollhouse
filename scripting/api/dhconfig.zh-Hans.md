@@ -16,6 +16,7 @@ struct DHConfigValues
     bool GetBoolean(const FString& FieldId) const;
     FString GetString(const FString& FieldId) const;
     FString GetSelection(const FString& FieldId) const;
+    TArray<FString> GetSelections(const FString& FieldId) const;
     FKey GetHotkey(const FString& FieldId) const;
 }
 ```
@@ -31,11 +32,12 @@ struct DHConfigValues
 | `boolean` | `GetBoolean` | `false` |
 | `string` | `GetString` | 空字符串 |
 | `select` | `GetSelection` | 空字符串 |
+| `multiselect` | `GetSelections` | 空数组 |
 | `hotkey` | `GetHotkey` | 无效的 `FKey` |
 
 如果写错字段名或选错读取函数，可以到日志里找相关提示。`select` 字段返回选中的选项 ID，未绑定的快捷键返回无效的 `FKey`。
 
-用 `DHConfig::Get()` 取到 `DHConfigValues` 后，可以把它保存在字段里，也可以传给其他函数。它会记住所属模组，每次读取都能拿到最新设置。如果另外保存了 `GetInt` 返回的整数，想更新这份副本时就再读一次。
+用 `DHConfig::Get()` 取到 `DHConfigValues` 后，可以把它保存在字段里，也可以传给其他函数。它会记住所属模组，每次读取都能拿到最新设置。如果另外缓存了读取结果，可以在配置变更回调里刷新这份副本。
 
 ## 响应实时变更
 

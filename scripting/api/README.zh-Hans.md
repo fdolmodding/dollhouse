@@ -18,7 +18,7 @@ void LogModLoaderVersion()
 | 模块 | 用途 | 最低模组加载器版本 |
 | --- | --- | --- |
 | [`DHModLoader`](dhmodloader.zh-Hans.md) | 查询模组是否生效及模组数量。 | `1.1.0` |
-| [`DHConfig`](dhconfig.zh-Hans.md) | 读取带类型的配置项，并订阅实时变更。 | 读取需要 `1.1.0`，实时更新和订阅需要 `1.3.0` |
+| [`DHConfig`](dhconfig.zh-Hans.md) | 读取带类型的配置项，并订阅实时变更。 | 读取需要 `1.1.0`，实时更新和订阅需要 `1.3.0`，多选需要 `1.5.0` |
 | [`DHState`](dhstate.zh-Hans.md) | 在当前会话中跨模组共享带类型的状态值，并监听变化。 | `1.4.0` |
 | [`DHInput`](dhinput.zh-Hans.md) | 解析按键并查询持续按下或刚按下的状态。 | `1.1.0`，按键显示名称需要 `1.2.0` |
 | [`DHLocale`](dhlocale.zh-Hans.md) | 查找模组译文，并向游戏翻译系统提供键。 | `1.2.0` |

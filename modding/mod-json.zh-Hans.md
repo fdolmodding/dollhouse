@@ -46,7 +46,7 @@ Dollhouse 会从 `mod.json` 里读取模组的名字、依赖，以及要在启�
 
 ## 配置
 
-想在启动器里给玩家提供选项，就按显示顺序把它们加到 `config` 里。每个条目包含 `id`、`type` 和 `default`。给每个字段取一个独一无二的 ID，`select` 的每个选项也要在该字段内有自己的 ID。ID 以 ASCII 字母或数字开头，也可以包含下划线和连字符，最长 64 个字符。保留原有 ID，保存的选项和翻译键就能继续使用。
+想在启动器里给玩家提供选项，就按显示顺序把它们加到 `config` 里。每个条目包含 `id`、`type` 和 `default`。给每个字段取一个独一无二的 ID，`select` 和 `multiselect` 的每个选项也要在该字段内有自己的 ID。ID 以 ASCII 字母或数字开头，也可以包含下划线和连字符，最长 64 个字符。保留原有 ID，保存的选项和翻译键就能继续使用。
 
 | 类型 | 默认值 | 额外字段 |
 | --- | --- | --- |
@@ -55,6 +55,7 @@ Dollhouse 会从 `mod.json` 里读取模组的名字、依赖，以及要在启�
 | `string` | JSON 字符串，可以是 `""` | |
 | `boolean` | `true` 或 `false` | |
 | `select` | 某个选项 ID | 必填的非空 `options` 数组，按显示顺序列出 ID。 |
+| `multiselect` | 由不同选项 ID 组成的数组，`[]` 表示一项也没选 | 必填的非空 `options` 数组，按显示顺序列出 ID。需要加载器 `1.5.0` 或更新版本。 |
 | `hotkey` | 受支持的单个按键 ID，例如 `"F8"` 或 `"Enter"`。用 `null` 表示未绑定 | |
 
 数值的默认值要在你设定的范围内。快捷键只能填一个键，像 `"Ctrl+F8"` 这样的组合键用不了。
@@ -71,7 +72,7 @@ Dollhouse 会从 `mod.json` 里读取模组的名字、依赖，以及要在启�
   "version": "1.1.0",
   "author": "Example",
   "defaultLocale": "en",
-  "minimumModLoaderVersion": "1.0.0",
+  "minimumModLoaderVersion": "1.5.0",
   "dependencies": {
     "example.shared": ">=1.0.1 <2.0.0"
   },
@@ -81,6 +82,7 @@ Dollhouse 会从 `mod.json` 里读取模组的名字、依赖，以及要在启�
     { "id": "show_notifications", "type": "boolean", "default": true },
     { "id": "room_label", "type": "string", "default": "" },
     { "id": "quality", "type": "select", "default": "high", "options": ["low", "high"] },
+    { "id": "effects", "type": "multiselect", "default": ["rain"], "options": ["rain", "fog"] },
     { "id": "toggle_effects", "type": "hotkey", "default": null }
   ]
 }
@@ -90,7 +92,7 @@ Dollhouse 会从 `mod.json` 里读取模组的名字、依赖，以及要在启�
 
 ## 翻译文件
 
-用语言标签给翻译文件命名，例如 `en`、`pt-BR` 或 `zh-Hans-CN`。用文本键对应非空白字符串，并在默认文件中为每个配置字段和 `select` 选项提供标签。描述可以省略。其他语言也可以先翻译一部分。Dollhouse 找不到某个键时，会继续查找更宽泛的语言标签，最后查默认翻译文件。
+用语言标签给翻译文件命名，例如 `en`、`pt-BR` 或 `zh-Hans-CN`。用文本键对应非空白字符串，并在默认文件中为每个配置字段以及 `select` 和 `multiselect` 的每个选项提供标签。描述可以省略。其他语言也可以先翻译一部分。Dollhouse 找不到某个键时，会继续查找更宽泛的语言标签，最后查默认翻译文件。
 
 如果脚本也要显示文字，可以在默认翻译文件中加一个 `ui.effects_enabled` 之类的键，再用 [`DHLocale`](../scripting/api/dhlocale.zh-Hans.md) 读取。这个功能从加载器 `1.2.0` 起可用。
 
@@ -113,6 +115,9 @@ Dollhouse 会从 `mod.json` 里读取模组的名字、依赖，以及要在启�
   "config.quality.label": "Quality",
   "config.quality.options.low.label": "Low",
   "config.quality.options.high.label": "High",
+  "config.effects.label": "Weather effects",
+  "config.effects.options.rain.label": "Rain",
+  "config.effects.options.fog.label": "Fog",
   "config.toggle_effects.label": "Toggle effects"
 }
 ```
