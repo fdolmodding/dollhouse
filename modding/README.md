@@ -38,7 +38,7 @@ The launcher loads enabled mods from top to bottom. If your mod depends on anoth
 
 When two PAKs provide the same asset, the last mounted copy wins. With scripts, the earlier wrapper runs first and hands off to the next one when it calls `Original(...)`.
 
-If a mod won’t load, open its details in the **Mods** tab for package or dependency warnings. For a script error, check `runtime.log` on the client or `server-runtime.log` on the Simulated players server. After you fix the script, you may need to enable the mod again.
+If a mod won’t load, open its details in the **Mods** tab for package or dependency warnings. A mod that asks for [permissions](mod-json.md#permissions) also waits until you allow them. For a script error, check `runtime.log` on the client or `server-runtime.log` on the Simulated players server. After you fix the script, you may need to enable the mod again.
 
 - [Manifest and localization](mod-json.md)
 - [Content and Script folders](content-and-script.md)

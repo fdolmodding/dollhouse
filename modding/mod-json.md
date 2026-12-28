@@ -33,6 +33,7 @@ This manifest uses `en` as its default language, so include `Locales/en.json` al
 | `dependencies` | No | Object mapping required mod IDs to version constraints. Defaults to an empty object. |
 | `config` | No | Array of launcher configuration fields in display order. Defaults to an empty array. |
 | `state` | No | Object mapping state IDs to typed session values. Use mod loader `1.4.0` or newer. [State fields and access rules](../scripting/api/dhstate.md) |
+| `permissions` | No | Array of permissions the player has to allow before the mod loads. Defaults to an empty array. Use mod loader `1.6.0` or newer. [Permissions](#permissions) |
 
 Pick an `id` you can keep across releases, even if you rename the folder or change the display name. If two installed packages share an ID, Dollhouse rejects both.
 
@@ -43,6 +44,19 @@ For `minimumModLoaderVersion`, use the loader’s version number, which is separ
 If your mod needs another one, list its ID in `dependencies` along with an exact version such as `"1.0.1"` or a range such as `">=1.0.1 <2.0.0"`. You can use `=`, `>`, `>=`, `<`, and `<=`. Separate comparisons with spaces and make sure they all hold for the installed version.
 
 The required mod also needs to be valid, enabled, and earlier in the launcher list. Missing dependencies, incompatible versions, or cycles keep the affected mods from loading. If a required mod’s scripts fail to compile, scripts that depend on it are skipped for that launch.
+
+## Permissions
+
+Some API functions reach beyond your own mod, so the player has to agree first. List what you need in `permissions` and set `minimumModLoaderVersion` to `"1.6.0"` or higher, as in `"permissions": ["characters"]`.
+
+| Permission | Allows |
+| --- | --- |
+| `configManager` | Reading and changing the options of every mod with [`DHConfigManager`](../scripting/api/dhconfigmanager.md). |
+| `characters` | Changing the saved stamina and stored fluid of the player’s characters with [`DHCharacters::AddFluid` and `ChangeStamina`](../scripting/api/dhcharacters.md#changing-saved-values). |
+
+The launcher asks about new permissions when the player opens the **Mods** tab. Until everything you list is allowed, none of the mod loads, including its PAKs, and neither do mods that depend on it. If the player denies the request, the mod is turned off and the launcher asks again when they turn it back on. Players can also revoke permissions in the mod’s details.
+
+An unknown permission makes the manifest invalid. A script that uses one of these APIs without its permission won’t compile. If an update asks for another permission, the mod waits for a new answer, so ask only for what you use.
 
 ## Configuration
 
@@ -60,7 +74,7 @@ To give players options in the launcher, add them to `config` in the order you w
 
 Choose numeric defaults within the bounds you set. A hotkey takes a single key, so a chord like `"Ctrl+F8"` won’t work.
 
-The launcher saves players’ choices in `.dollhouse/launcher.json`. From mod loader `1.1.0` onward, your script can read those choices and defaults with [`DHConfig`](../scripting/api/dhconfig.md). If your mod should react to changes while the game is open, use `1.3.0` or newer.
+The launcher saves players’ choices in `.dollhouse/launcher.json`. From mod loader `1.1.0` onward, your script can read those choices and defaults with [`DHConfig`](../scripting/api/dhconfig.md). If your mod should react to changes while the game is open, use `1.3.0` or newer. To change options from your script, use `1.6.0` or newer.
 
 ### Example with optional fields
 
