@@ -2,7 +2,7 @@
 
 [简体中文](dhconfig.zh-Hans.md)
 
-If players can change your mod’s options in the launcher, `DHConfig` is how your scripts read those choices. It works with the fields in your [`mod.json`](../../modding/mod-json.md). You can read settings with mod loader `1.1.0` or newer. For changes to take effect while the game is running, you’ll need `1.3.0`, which also adds `Subscribe` and `Unsubscribe`.
+If players can change your mod’s options in the launcher, `DHConfig` is how your scripts read those choices. It works with the fields in your [`mod.json`](../../modding/mod-json.md). You can read settings with mod loader `1.1.0` or newer. For changes to take effect while the game is running, you’ll need `1.3.0`, which also adds `Subscribe` and `Unsubscribe`. Scripts can change your mod’s own options from `1.6.0`.
 
 ```angelscript
 DHConfigValues DHConfig::Get();
@@ -18,6 +18,14 @@ struct DHConfigValues
     FString GetSelection(const FString& FieldId) const;
     TArray<FString> GetSelections(const FString& FieldId) const;
     FKey GetHotkey(const FString& FieldId) const;
+
+    bool SetInt(const FString& FieldId, int Value) const;
+    bool SetFloat(const FString& FieldId, float64 Value) const;
+    bool SetBoolean(const FString& FieldId, bool Value) const;
+    bool SetString(const FString& FieldId, const FString& Value) const;
+    bool SetSelection(const FString& FieldId, const FString& ChoiceId) const;
+    bool SetSelections(const FString& FieldId, const TArray<FString>& ChoiceIds) const;
+    bool SetHotkey(const FString& FieldId, FKey Key) const;
 }
 ```
 
@@ -38,6 +46,22 @@ Use the field’s exact `id` and pick the getter that matches its type. You’ll
 If you mistype a field name or pick the wrong getter, check the log for a diagnostic. `GetSelection` returns one option ID. `GetSelections` returns a fresh `TArray<FString>` of selected IDs in ID order, or an empty array when nothing is selected. Editing the array changes only your copy. An unbound hotkey gives you an invalid `FKey`.
 
 Get a `DHConfigValues` from `DHConfig::Get()` and keep it in a field or pass it to another function if that’s convenient. It remembers which mod it belongs to and reads the latest value every time you use a getter. If you cache a getter’s result, refresh that copy in your config change callback.
+
+## Changing values
+
+Each getter has a setter for the same field type, such as `SetInt` for `int` or `SetSelections` for `multiselect`. Use them when players can change an option from inside your mod, for example with a hotkey. Your mod can only set fields from its own `mod.json`. To change the options of other mods, see [`DHConfigManager`](dhconfigmanager.md).
+
+A setter returns `true` if the value is allowed, even if it’s the one already set. It returns `false` and changes nothing if the value breaks the field’s rules, such as a number outside `min` and `max`, or if the field is missing or has another type. Pass an invalid key such as `FKey()` to `SetHotkey` to unbind it.
+
+```angelscript
+void ToggleNotifications()
+{
+    DHConfigValues Config = DHConfig::Get();
+    Config.SetBoolean("show_notifications", !Config.GetBoolean("show_notifications"));
+}
+```
+
+Your getters see the new value right away, and your `Subscribe` callbacks run after the frame. The launcher shows it too, since the change is saved like one the player made. If the client and the Simulated players server both set a field, the last change wins, so set it from one side only. For values that change often during play, use [`DHState`](dhstate.md) or an ordinary variable instead.
 
 ## Reacting to live changes
 

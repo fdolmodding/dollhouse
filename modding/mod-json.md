@@ -52,7 +52,7 @@ Some API functions reach beyond your own mod, so the player has to agree first. 
 | Permission | Allows |
 | --- | --- |
 | `configManager` | Reading and changing the options of every mod with [`DHConfigManager`](../scripting/api/dhconfigmanager.md). |
-| `characters` | Changing the saved stamina and stored fluid of the player’s characters with [`DHCharacters::AddFluid` and `ChangeStamina`](../scripting/api/dhcharacters.md#changing-saved-values). |
+| `characters` | Changing the saved stamina and fluid levels of the player’s characters with [`DHCharacters::AddFluid` and `ChangeStamina`](../scripting/api/dhcharacters.md#changing-saved-values). |
 
 The launcher asks about new permissions when the player opens the **Mods** tab. Until everything you list is allowed, none of the mod loads, including its PAKs, and neither do mods that depend on it. If the player denies the request, the mod is turned off and the launcher asks again when they turn it back on. Players can also revoke permissions in the mod’s details.
 

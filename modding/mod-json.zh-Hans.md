@@ -52,7 +52,7 @@ Dollhouse 会从 `mod.json` 里读取模组的名字、依赖，以及要在启�
 | 权限 | 允许的操作 |
 | --- | --- |
 | `configManager` | 用 [`DHConfigManager`](../scripting/api/dhconfigmanager.zh-Hans.md) 读取和修改所有模组的选项。 |
-| `characters` | 用 [`DHCharacters::AddFluid` 和 `ChangeStamina`](../scripting/api/dhcharacters.zh-Hans.md#修改存档数值) 修改玩家角色存档中的体力和体内液体。 |
+| `characters` | 用 [`DHCharacters::AddFluid` 和 `ChangeStamina`](../scripting/api/dhcharacters.zh-Hans.md#修改存档数值) 修改玩家角色存档中的体力和液体量。 |
 
 玩家打开**模组**选项卡时，启动器会询问新的权限。在你列出的权限全部获得允许之前，整个模组都不会加载，包括它的 PAK，依赖它的模组也不会加载。如果玩家拒绝，模组会被关闭，等玩家重新启用时再询问。玩家也可以在模组详情里撤销权限。
 

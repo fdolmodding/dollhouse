@@ -2,7 +2,7 @@
 
 [English](dhconfig.md)
 
-如果玩家能在启动器里调整模组设置，脚本就可以用 `DHConfig` 读取他们的选择。配置项来自你的 [`mod.json`](../../modding/mod-json.zh-Hans.md)。读取配置需要加载器 `1.1.0` 或更新版本。如果希望玩家在游戏运行期间修改设置并立即生效，需要 `1.3.0`，这个版本也加入了 `Subscribe` 和 `Unsubscribe`。
+如果玩家能在启动器里调整模组设置，脚本就可以用 `DHConfig` 读取他们的选择。配置项来自你的 [`mod.json`](../../modding/mod-json.zh-Hans.md)。读取配置需要加载器 `1.1.0` 或更新版本。如果希望玩家在游戏运行期间修改设置并立即生效，需要 `1.3.0`，这个版本也加入了 `Subscribe` 和 `Unsubscribe`。从 `1.6.0` 起，脚本还可以修改自己模组的选项。
 
 ```angelscript
 DHConfigValues DHConfig::Get();
@@ -18,6 +18,14 @@ struct DHConfigValues
     FString GetSelection(const FString& FieldId) const;
     TArray<FString> GetSelections(const FString& FieldId) const;
     FKey GetHotkey(const FString& FieldId) const;
+
+    bool SetInt(const FString& FieldId, int Value) const;
+    bool SetFloat(const FString& FieldId, float64 Value) const;
+    bool SetBoolean(const FString& FieldId, bool Value) const;
+    bool SetString(const FString& FieldId, const FString& Value) const;
+    bool SetSelection(const FString& FieldId, const FString& ChoiceId) const;
+    bool SetSelections(const FString& FieldId, const TArray<FString>& ChoiceIds) const;
+    bool SetHotkey(const FString& FieldId, FKey Key) const;
 }
 ```
 
@@ -38,6 +46,22 @@ struct DHConfigValues
 如果写错字段名或选错读取函数，可以到日志里找相关提示。`select` 字段返回选中的选项 ID，未绑定的快捷键返回无效的 `FKey`。
 
 用 `DHConfig::Get()` 取到 `DHConfigValues` 后，可以把它保存在字段里，也可以传给其他函数。它会记住所属模组，每次读取都能拿到最新设置。如果另外缓存了读取结果，可以在配置变更回调里刷新这份副本。
+
+## 修改配置值
+
+每个读取函数都有对应同一字段类型的写入函数，例如 `int` 用 `SetInt`，`multiselect` 用 `SetSelections`。如果玩家可以在你的模组里直接改选项，比如按快捷键切换，就可以用它们。模组只能修改自己 `mod.json` 里的字段。要修改其他模组的选项，请看 [`DHConfigManager`](dhconfigmanager.zh-Hans.md)。
+
+值符合要求时返回 `true`，即使与当前值相同。值不符合字段规则时返回 `false`，不作任何改动，例如数值超出 `min` 和 `max`。字段缺失或类型不匹配时也一样。向 `SetHotkey` 传入 `FKey()` 这样的无效按键可以解除绑定。
+
+```angelscript
+void ToggleNotifications()
+{
+    DHConfigValues Config = DHConfig::Get();
+    Config.SetBoolean("show_notifications", !Config.GetBoolean("show_notifications"));
+}
+```
+
+读取函数马上就能读到新值，`Subscribe` 注册的回调会在这一帧之后执行。改动会像玩家自己设置的一样保存下来，启动器里也会显示。如果客户端和模拟玩家服务器都修改同一个字段，以最后一次为准，所以只在其中一端修改即可。游玩期间频繁变化的值，请用 [`DHState`](dhstate.zh-Hans.md) 或普通变量。
 
 ## 响应实时变更
 

@@ -13,8 +13,8 @@ int DHModLoader::LoadedMods();
 | Function | Returns |
 | --- | --- |
 | `IsModLoaded(ModId)` | Whether the mod with that manifest ID is active. Unknown, disabled, invalid, blocked, and script-rejected mods return `false`. Use the `id` in `mod.json`. |
-| `TotalMods()` | The count of installed mods discovered by the loader, including disabled and invalid mods. |
-| `LoadedMods()` | The count of active mods. Valid, enabled content-only mods also count. |
+| `TotalMods()` | The count of installed mods discovered by the loader, including disabled and invalid mods and Dollhouse’s built-in mods. |
+| `LoadedMods()` | The count of active mods. Valid, enabled content-only mods and active built-in mods also count. |
 
 Query from a patch handler or once startup has finished, so the loader has had a chance to compile all the mods. If another mod’s scripts fail, it may still have PAKs mounted for that launch even though `IsModLoaded` returns `false`.
 
