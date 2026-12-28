@@ -8,7 +8,9 @@ When there’s more than one match, add `index = 0` for the first call, `index =
 
 Give the handler the called function’s parameters and return type. Inside the handler, `this` still means the object running the outer method. For a method call, you can also use `CalledObject` to get the object the selected call would run on. A global function call has no `CalledObject`.
 
-Call `Original(...)` with the arguments you want to pass along to the next layer at that spot. It uses the original receiver automatically. You can call it again or skip it and supply a result yourself. An [inner `after` injection](inject.md) at the same spot runs even if you skip the original call. You can’t currently wrap a method call that returns text or a struct.
+Call `Original(...)` with the arguments you want to pass along to the next layer at that spot. It uses the original receiver automatically. You can call it again or skip it and supply a result yourself. An [inner `after` injection](inject.md) at the same spot runs even if you skip the original call. You can’t currently wrap a method call that returns text or a struct. Some engine functions take a world that the game fills in. Include it in your handler’s parameters, but expect the call to use the game’s world whatever you pass to `Original(...)`.
+
+To change every script call to a C++ function at once, use [`NativeWrap`](native-wrap.md).
 
 ### Original class
 

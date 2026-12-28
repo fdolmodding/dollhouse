@@ -77,6 +77,7 @@ On the Simulated players server, `StartRound()` still adds one round. To try thi
 | [`Inject`](inject.md) | Run code before or after a method, call, or field access. |
 | [`Replace`](replace.md) | Supply a new body for the method. |
 | [`WrapCall`](wrap-call.md) | Control one call made inside the method. |
+| [`NativeWrap`](native-wrap.md) | Control every script call to a C++ function. |
 | [`ModifyArg`](modify-arg.md) | Transform a single argument at a call inside the method. |
 | [`ModifyConstant`](modify-constant.md) | Transform a numeric constant inside the method. |
 | [`ModifyField`](modify-field.md) | Transform a field value read or written by the method. |
@@ -92,7 +93,7 @@ Patches inside a method all look for their calls, field accesses, or constants i
 
 ## Target and runtime limits
 
-- Patch script methods with bodies. Constructors, class defaults, and native C++ methods are unavailable as targets. A subclass inherits a patch to an inherited method and keeps any override of its own.
+- Patch script methods with bodies. For a C++ function, use [`NativeWrap`](native-wrap.md). Constructors and class defaults are unavailable as targets. A subclass inherits a patch to an inherited method and keeps any override of its own.
 - Use `Original(...)` inside wrappers. A patched method cannot be called through `Super::` from a patch. A patch class cannot be instantiated or used in casts, delegates, or `StaticClass()`. Put new `UFUNCTION` callbacks in ordinary script classes.
 - The game binding refuses inner patches on methods with `try` and `catch`. A PAK that replaces the script cache can change matching positions.
 - Keep new mod state in an ordinary script type, such as a subsystem. The game currently rejects fields declared in a patch class.

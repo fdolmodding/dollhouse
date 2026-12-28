@@ -77,6 +77,7 @@ class A_Arcade : AActor
 | [`Inject`](inject.zh-Hans.md) | 在方法、调用或字段访问的前后执行代码。 |
 | [`Replace`](replace.zh-Hans.md) | 为方法提供新的方法体。 |
 | [`WrapCall`](wrap-call.zh-Hans.md) | 控制方法内部的一处调用。 |
+| [`NativeWrap`](native-wrap.zh-Hans.md) | 控制脚本对某个 C++ 函数的所有调用。 |
 | [`ModifyArg`](modify-arg.zh-Hans.md) | 转换方法内部某次调用的一个参数。 |
 | [`ModifyConstant`](modify-constant.zh-Hans.md) | 转换方法内部的数值常量。 |
 | [`ModifyField`](modify-field.zh-Hans.md) | 转换方法读取或写入的字段值。 |
@@ -92,7 +93,7 @@ class A_Arcade : AActor
 
 ## 目标和运行限制
 
-- 目标须是有方法体的脚本方法。构造函数、类默认值和原生 C++ 方法不能作为目标。子类会继承对继承方法的补丁，子类自行重写的方法会保留。
+- 目标须是有方法体的脚本方法。C++ 函数请用 [`NativeWrap`](native-wrap.zh-Hans.md)。构造函数和类默认值不能作为目标。子类会继承对继承方法的补丁，子类自行重写的方法会保留。
 - 在包装处理函数中使用 `Original(...)`。补丁中不能用 `Super::` 调用已修补的方法。补丁类不能实例化，不能用于类型转换、委托或 `StaticClass()`。新增的 `UFUNCTION` 回调应放在普通脚本类中。
 - 游戏绑定拒绝修补含 `try` 和 `catch` 的方法内部。替换脚本缓存的 PAK 可能改变匹配位置。
 - 如果模组需要保存自己的状态，可以用子系统之类的普通脚本类型。目前游戏会拒绝补丁类里新增的字段。
